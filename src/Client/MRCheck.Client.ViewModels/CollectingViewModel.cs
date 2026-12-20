@@ -148,13 +148,11 @@ public sealed class CollectingViewModel : ViewModelBase
 	{
 		try
 		{
-			// СЕТЕВОЙ РЕЖИМ (восстановлено): отправляем отчёт на сервер
+			// ЛОКАЛЬНЫЙ РЕЖИМ: отчёт не отправляется на сервер, а сохраняется в JSON-лог
 			ReportRequest report = _report;
-			ReportAcceptedResponse accepted = await _api.SubmitReportAsync(report);
+			string savedPath = await Task.Run(() => LocalMode.SaveReport(report));
 			_model.Complete();
 			Refresh();
-			// Сохраняем копию того, что ушло на сервер
-			string savedPath = await Task.Run(() => LocalMode.SaveReport(report));
 			if ((object)_mail.Result != null)
 			{
 				_navigation.NavigateTo<MailCheckViewModel>();

@@ -304,20 +304,15 @@ public sealed class CodeEntryViewModel : ViewModelBase
 		Diagnostics = "";
 		try
 		{
-			// СЕТЕВОЙ РЕЖИМ (восстановлено): обмен кода на сессию через сервер
-			SessionResponse session = await _api.ExchangeSessionAsync(NormalizedCode);
-			_session.SessionToken = session.SessionToken;
-			_session.Tasks = session.Tasks;
-			_session.Steamid = (session.Steamid == "") ? null : session.Steamid;
-			_session.PersonaName = session.PersonaName;
-			_session.ConsentOnSite = session.ConsentOnSite;
-			_session.SiteConsentAt = session.ConsentAcceptedAt;
-			_session.SiteConsentVersion = session.ConsentTextVersion;
-			if (session.ClientUpdate != null)
-			{
-				_updateActive = true;
-				_updateUrl = session.ClientUpdate.DownloadUrl;
-			}
+			// ЛОКАЛЬНЫЙ РЕЖИМ: без обращения к серверу, сессия создаётся на месте
+			await Task.CompletedTask;
+			_session.SessionToken = LocalMode.SessionToken;
+			_session.Tasks = LocalMode.AllTasks;
+			_session.Steamid = null;
+			_session.PersonaName = null;
+			_session.ConsentOnSite = false;
+			_session.SiteConsentAt = null;
+			_session.SiteConsentVersion = null;
 			_navigation.NavigateTo<ConsentViewModel>();
 		}
 		catch (ApiException ex)
