@@ -1,0 +1,15 @@
+* text=auto
+*.cs text
+*.csproj text
+*.sln text
+*.md text
+*.json text
+
+# бинарные ассеты
+*.dll binary
+*.exe binary
+*.ico binary
+*.png binary
+*.baml binary
+*.bin binary
+*.resources binary

@@ -1,0 +1,6 @@
+{
+    "Repository_name": "MRCheck_src",
+    "Description": "Восстановленные исходники клиента античит-проверки Magic Rust (MRust Check). Локальный режим: сбор артефактов ПК без сервера, отчёт сохраняется в JSON рядом с exe. Только для исследования.",
+    "licence": "",
+    "tags": "csharp, dotnet, wpf, decompiled, anti-cheat, dfir, windows, offline"
+}

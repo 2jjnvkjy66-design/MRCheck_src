@@ -1,0 +1,14 @@
+# .NET
+bin/
+obj/
+artifacts/
+publish/
+*.user
+*.suo
+
+# Visual Studio / Rider
+.vs/
+.idea/
+
+# Локальные логи чекера
+MRCheck_Logs/
