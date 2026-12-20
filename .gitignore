@@ -12,3 +12,4 @@ publish/
 
 # Локальные логи чекера
 MRCheck_Logs/
+SETTINGS_REPOSITORY.json 
